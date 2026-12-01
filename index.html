@@ -1,0 +1,2861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Habit Challenge</title>
+
+<style>
+:root {
+  --primary: #6255df;
+  --primary-dark: #493bc2;
+  --primary-light: #efedff;
+  --background: #f5f6fc;
+  --white: #ffffff;
+  --text: #25263d;
+  --muted: #73758b;
+  --border: #e2e3ef;
+  --green: #16865d;
+  --green-light: #e8f8ef;
+  --red: #c54545;
+  --red-light: #fff0f0;
+  --yellow: #996514;
+  --yellow-light: #fff6df;
+  --shadow: 0 8px 30px rgba(50, 44, 110, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  line-height: 1.65;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #aaa2ff;
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: clamp(23px, 4vw, 30px);
+  line-height: 1.3;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* HEADER */
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-inner {
+  max-width: 900px;
+  margin: auto;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.header-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.support-button {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.support-button.active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+  max-width: 850px;
+  margin: 25px auto 50px;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(20px, 5vw, 36px);
+  box-shadow: var(--shadow);
+  animation: appear .22s ease;
+}
+
+@keyframes appear {
+  from { opacity: .6; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+  margin-bottom: 9px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.center {
+  text-align: center;
+}
+
+.emoji-large {
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e5e4f1;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6255df, #a18aff);
+  border-radius: 30px;
+  transition: width .3s;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.stage-navigation {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 15px 0 22px;
+}
+
+.stage-item {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stage-circle {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 4px;
+  background: #e5e5ef;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.stage-item.current {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.stage-item.current .stage-circle {
+  background: var(--primary);
+  color: white;
+}
+
+.stage-item.complete .stage-circle {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+/* BUTTONS */
+
+.primary-button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  padding: 13px 24px;
+  border-radius: 12px;
+  min-height: 46px;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.secondary-button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 15px;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--primary-light);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 23px;
+}
+
+.small-button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--primary);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* WELCOME */
+
+.welcome-title {
+  font-size: clamp(30px, 6vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.mission-list {
+  text-align: left;
+  margin: 25px 0;
+}
+
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.mission:last-child {
+  border-bottom: 0;
+}
+
+.mission-icon {
+  font-size: 25px;
+  width: 40px;
+  text-align: center;
+}
+
+.mission-content {
+  flex: 1;
+}
+
+.mission-time {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.chip {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+/* STAGE 1 */
+
+.reading {
+  background: #fafaff;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 17px;
+  line-height: 2.15;
+}
+
+.expression {
+  border: 0;
+  background: #eae6ff;
+  color: var(--primary-dark);
+  font-weight: bold;
+  border-bottom: 2px solid #a699f5;
+  border-radius: 5px 5px 2px 2px;
+  padding: 1px 5px;
+  display: inline;
+  line-height: inherit;
+}
+
+.expression.visited {
+  background: var(--green-light);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.expression.selected {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.vocab-panel {
+  border: 1px solid #dcd7ff;
+  border-radius: 15px;
+  padding: 19px;
+  margin-top: 18px;
+  background: #faf9ff;
+}
+
+.vocab-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.vocab-heading h3 {
+  color: var(--primary);
+  margin-bottom: 5px;
+  font-size: 23px;
+}
+
+.korean {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.example-box {
+  border-left: 3px solid var(--primary);
+  background: white;
+  padding: 10px 13px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 13px;
+}
+
+.pattern {
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* QUIZ */
+
+.question-counter {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.question-box {
+  border-radius: 16px;
+  padding: 24px 18px;
+  background: #f6f5ff;
+  margin: 15px 0 20px;
+  text-align: center;
+}
+
+.target-word {
+  font-size: clamp(25px, 6vw, 35px);
+  color: var(--primary-dark);
+  font-weight: bold;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+  margin-bottom: 10px;
+  color: var(--text);
+  min-height: 58px;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #f8f7ff;
+}
+
+.option:disabled {
+  opacity: 1;
+}
+
+.option-letter {
+  flex: 0 0 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: #f0f0f7;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.option.correct {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.option.incorrect {
+  background: var(--red-light);
+  border-color: #e0a5a5;
+  color: var(--red);
+}
+
+.scenario {
+  text-align: left;
+  background: #f6f5ff;
+  border: 1px solid #e9e5ff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.scenario-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.scenario-icon {
+  font-size: 34px;
+}
+
+.scenario-name {
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.scenario p {
+  margin-bottom: 8px;
+}
+
+/* FEEDBACK AND HINTS */
+
+.feedback {
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.feedback.good {
+  background: var(--green-light);
+  color: #126b49;
+}
+
+.feedback.bad {
+  background: var(--red-light);
+  color: #9d3434;
+}
+
+.feedback.reveal {
+  background: var(--yellow-light);
+  color: #79500b;
+}
+
+.hint-box {
+  background: var(--yellow-light);
+  color: #805717;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* PERSONAL PRODUCTION */
+
+.goal-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 17px;
+}
+
+.goal-card h3 {
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 12px 0 6px;
+}
+
+select, textarea, .answer-input {
+  width: 100%;
+  border: 1px solid #d8d8e6;
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.checklist {
+  background: #f7f7fc;
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.checklist label:last-child {
+  margin-bottom: 0;
+}
+
+.checklist input {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* FINAL REPORT */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.result-stat {
+  background: #f6f5ff;
+  border-radius: 14px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.result-value {
+  color: var(--primary);
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.report-row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.report-row:last-child {
+  border: 0;
+}
+
+.report-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-expression {
+  font-weight: bold;
+}
+
+.status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.status.good {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.status.review {
+  background: var(--yellow-light);
+  color: var(--yellow);
+}
+
+.mini-track {
+  height: 6px;
+  border-radius: 20px;
+  background: #e9e9f2;
+  overflow: hidden;
+  margin: 8px 0 5px;
+}
+
+.mini-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--primary);
+}
+
+.personal-result {
+  background: #f7f6ff;
+  border-radius: 13px;
+  padding: 16px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+    margin-top: 15px;
+  }
+
+  .topbar-inner {
+    padding: 10px 12px;
+  }
+
+  .reading {
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .stage-item {
+    font-size: 10px;
+  }
+
+  .card {
+    border-radius: 17px;
+  }
+}
+
+@media print {
+  .topbar, #progressArea, .footer,
+  .button-row, .small-button {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container {
+    margin: 0;
+    max-width: none;
+  }
+
+  .card {
+    box-shadow: none;
+    border: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">📚 Study Habit Challenge</div>
+
+    <div class="header-tools">
+      <span class="stat-pill" id="timer">⏱ 10:00</span>
+      <span class="stat-pill" id="points">⭐ 0 XP</span>
+
+      <button
+        type="button"
+        class="support-button"
+        id="supportButton"
+        aria-pressed="false"
+      >
+        한글 도움 OFF
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div id="progressArea" class="hidden">
+    <div class="progress-label">
+      <span id="progressText">Stage 1 of 5</span>
+      <span id="progressPercent">0%</span>
+    </div>
+
+    <div
+      class="progress-track"
+      id="progressBar"
+      role="progressbar"
+      aria-label="Activity progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="stage-navigation" id="stageNavigation"></div>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="footer">
+    Learn English. Build better habits. Grow at your own pace.
+  </div>
+
+</main>
+
+<script>
+"use strict";
+
+/* =====================================================
+   1. LEARNING CONTENT
+===================================================== */
+
+const vocabulary = [
+  {
+    id: "track",
+    expression: "keep track of",
+    meaning: "To regularly check or record something.",
+    korean: "~을 기록하다, 지속적으로 파악하다",
+    pattern: "keep track of + noun / how much / how long",
+    example: "I keep track of my homework in a notebook.",
+    frame: "I will keep track of __________.",
+    icon: "📝",
+
+    matchDistractors: [
+      "To stop doing something for a short time.",
+      "To continue following a plan."
+    ],
+
+    name: "Yuna",
+    scenario: "Yuna studies every day, but she does not know how many hours she studies each week.",
+    question: "What should Yuna do?",
+    correctSentence: "She should keep track of her study time.",
+    distractors: [
+      "She should take a break from studying.",
+      "She should stay away from her notebook."
+    ],
+    explanation: "Yuna needs to record and check how long she studies.",
+
+    recall: "I use a notebook to ______ how many hours I study each week."
+  },
+
+  {
+    id: "break",
+    expression: "take a break",
+    meaning: "To stop an activity for a short time and rest.",
+    korean: "잠시 휴식을 취하다",
+    pattern: "take a break / take a break from + noun or -ing",
+    example: "Let's take a break after finishing this chapter.",
+    frame: "I will take a break every __________ minutes.",
+    icon: "☕",
+
+    matchDistractors: [
+      "To avoid someone or something.",
+      "To regularly record information."
+    ],
+
+    name: "Junho",
+    scenario: "Junho has studied for three hours without stopping. His eyes are tired, and he needs a short rest before continuing.",
+    question: "What should Junho do right now?",
+    correctSentence: "He should take a break.",
+    distractors: [
+      "He should keep track of his exam scores.",
+      "He should stick to studying without stopping."
+    ],
+    explanation: "Junho needs to stop studying briefly and rest.",
+
+    recall: "We have studied for an hour. Let's ______ for ten minutes."
+  },
+
+  {
+    id: "away",
+    expression: "stay away from",
+    meaning: "To avoid someone or something.",
+    korean: "~을 멀리하다, 피하다",
+    pattern: "stay away from + noun / -ing",
+    example: "I try to stay away from social media during class.",
+    frame: "I will stay away from __________ while studying.",
+    icon: "📵",
+
+    matchDistractors: [
+      "To sleep for the amount of time you need.",
+      "To regularly check or record something."
+    ],
+
+    name: "Minjun",
+    scenario: "Minjun checks his phone every five minutes. He wants to avoid distractions and concentrate on his homework.",
+    question: "What should Minjun do?",
+    correctSentence: "He should stay away from his phone while studying.",
+    distractors: [
+      "He should keep track of his phone's battery level.",
+      "He should take a break to check social media."
+    ],
+    explanation: "Staying away from his phone will help Minjun avoid distractions.",
+
+    recall: "To avoid distractions, you should ______ your phone during class."
+  },
+
+  {
+    id: "sleep",
+    expression: "get enough sleep",
+    meaning: "To sleep for the amount of time your body needs.",
+    korean: "충분한 수면을 취하다",
+    pattern: "get enough sleep + before / during / at night",
+    example: "I always try to get enough sleep before an important test.",
+    frame: "I will get enough sleep by __________.",
+    icon: "🌙",
+
+    matchDistractors: [
+      "To manage a difficult situation.",
+      "To continue following a routine."
+    ],
+
+    name: "Sora",
+    scenario: "Sora studies until 3 a.m. every night. She feels sleepy in class because she does not sleep for enough hours.",
+    question: "Which habit does Sora need most?",
+    correctSentence: "She should get enough sleep every night.",
+    distractors: [
+      "She should stick to her late-night study routine.",
+      "She should keep track of her homework assignments."
+    ],
+    explanation: "Sora needs sufficient sleep so that she can stay alert during the day.",
+
+    recall: "You should ______ at night so that you feel rested in the morning."
+  },
+
+  {
+    id: "deal",
+    expression: "deal with",
+    meaning: "To manage or handle a problem or difficult situation.",
+    korean: "문제나 어려운 상황에 대처하다",
+    pattern: "deal with + problem / stress / difficulty",
+    example: "Talking to a friend helps me deal with stress.",
+    frame: "I will deal with stress by __________.",
+    icon: "🌿",
+
+    matchDistractors: [
+      "To avoid being near something.",
+      "To follow a plan without giving up."
+    ],
+
+    name: "Jiho",
+    scenario: "Jiho feels nervous before exams. He wants to manage his stress in a healthy way, so he practices deep breathing.",
+    question: "What is Jiho learning to do?",
+    correctSentence: "He is learning to deal with exam stress.",
+    distractors: [
+      "He is learning to keep track of his test scores.",
+      "He is learning to stay away from his textbooks."
+    ],
+    explanation: "Jiho is learning to manage a difficult feeling: exam stress.",
+
+    recall: "Exercise helps me ______ stress when I have too much homework."
+  },
+
+  {
+    id: "stick",
+    expression: "stick to",
+    meaning: "To continue following a plan, rule, or routine.",
+    korean: "계획이나 습관을 꾸준히 지키다",
+    pattern: "stick to + plan / schedule / routine / rule",
+    example: "It is difficult to stick to a new exercise routine.",
+    frame: "I will stick to __________.",
+    icon: "🎯",
+
+    matchDistractors: [
+      "To stop an activity and rest.",
+      "To record and check information regularly."
+    ],
+
+    name: "Minji",
+    scenario: "Minji makes a new study plan every Monday, but she usually gives up after two days.",
+    question: "What should Minji learn to do?",
+    correctSentence: "She should learn to stick to her study plan.",
+    distractors: [
+      "She should learn to stay away from her study plan.",
+      "She should learn to take a break from making plans."
+    ],
+    explanation: "Minji needs to continue following her plan instead of giving up.",
+
+    recall: "Making a schedule is easy, but it is difficult to ______ it every day."
+  }
+];
+
+const stages = [
+  {
+    title: "Discover",
+    description: "Explore six expressions in Jisoo's story.",
+    time: "2 min",
+    icon: "📖"
+  },
+  {
+    title: "Match",
+    description: "Connect expressions with their meanings.",
+    time: "2 min",
+    icon: "🧩"
+  },
+  {
+    title: "Apply",
+    description: "Solve realistic study problems.",
+    time: "3 min",
+    icon: "💡"
+  },
+  {
+    title: "Personalize",
+    description: "Create your own better study plan.",
+    time: "2 min",
+    icon: "✍️"
+  },
+  {
+    title: "Retrieve",
+    description: "Recall expressions from memory.",
+    time: "1 min",
+    icon: "🎯"
+  }
+];
+
+const passage = [
+  "Jisoo wanted to improve her study habits before the exam period. She began to ",
+  { id: "track" },
+  " how long she studied each day. She also learned when to ",
+  { id: "break" },
+  " instead of studying for too long. While studying, she tried to ",
+  { id: "away" },
+  " her phone and made sure to ",
+  { id: "sleep" },
+  ". When she felt stressed, she learned how to ",
+  { id: "deal" },
+  " it by taking a short walk. After several weeks, she found it easier to ",
+  { id: "stick" },
+  " her new routine."
+];
+
+const fullPassage = passage.map(part =>
+  typeof part === "string"
+    ? part
+    : vocabulary.find(v => v.id === part.id).expression
+).join("");
+
+/* =====================================================
+   2. APPLICATION STATE
+===================================================== */
+
+function createState(support = false) {
+  return {
+    stage: 0,
+    support,
+    visited: new Set(),
+    selectedVocabulary: null,
+    xp: 0,
+    startedAt: null,
+    finishedAt: null,
+    quiz: null,
+    records: [],
+
+    goals: [
+      { id: "", text: "", showModel: false },
+      { id: "", text: "", showModel: false }
+    ],
+
+    checklist: [false, false, false],
+    productionError: ""
+  };
+}
+
+let state = createState();
+
+const app = document.getElementById("app");
+
+function getVocab(id) {
+  return vocabulary.find(item => item.id === id);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function shuffle(items) {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function normalize(text) {
+  return String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/[.,!?;:]+$/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function addXP(points) {
+  state.xp += points;
+  updateHeader();
+}
+
+/* =====================================================
+   3. TIMER, PROGRESS AND AUDIO
+===================================================== */
+
+function elapsedSeconds() {
+  if (!state.startedAt) return 0;
+
+  const end = state.finishedAt || Date.now();
+
+  return Math.max(
+    0,
+    Math.floor((end - state.startedAt) / 1000)
+  );
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+
+  return (
+    String(minutes).padStart(2, "0") +
+    ":" +
+    String(remainder).padStart(2, "0")
+  );
+}
+
+function updateHeader() {
+  const elapsed = elapsedSeconds();
+  const remaining = 600 - elapsed;
+  const timer = document.getElementById("timer");
+
+  if (state.stage === 6) {
+    timer.textContent = "⏱ " + formatTime(elapsed);
+  } else if (remaining >= 0) {
+    timer.textContent = "⏱ " + formatTime(remaining);
+  } else {
+    timer.textContent = "⏱ +" + formatTime(-remaining);
+  }
+
+  timer.style.color =
+    remaining < 0 && state.stage !== 6
+      ? "#996514"
+      : "";
+
+  timer.title = remaining < 0
+    ? "You can continue. There is no time penalty."
+    : "Suggested remaining activity time";
+
+  document.getElementById("points").textContent =
+    "⭐ " + state.xp + " XP";
+
+  const supportButton = document.getElementById("supportButton");
+
+  supportButton.textContent =
+    "한글 도움 " + (state.support ? "ON" : "OFF");
+
+  supportButton.classList.toggle("active", state.support);
+  supportButton.setAttribute("aria-pressed", String(state.support));
+}
+
+setInterval(updateHeader, 1000);
+
+function updateProgress() {
+  const area = document.getElementById("progressArea");
+
+  area.classList.toggle("hidden", state.stage === 0);
+
+  let progress = Math.max(0, (state.stage - 1) * 20);
+
+  if (state.stage === 1) {
+    progress += state.visited.size / 6 * 20;
+  }
+
+  if ([2, 3, 5].includes(state.stage) && state.quiz) {
+    const quiz = state.quiz;
+    const question = quiz.questions[quiz.index];
+
+    const completed = quiz.index + (question.done ? 1 : 0);
+    progress += completed / quiz.questions.length * 20;
+  }
+
+  if (state.stage === 4) {
+    const completed = state.goals.filter(goal =>
+      goal.id && goal.text.trim()
+    ).length;
+
+    progress += completed * 10;
+  }
+
+  progress = Math.min(100, Math.round(progress));
+
+  document.getElementById("progressFill").style.width =
+    progress + "%";
+
+  document.getElementById("progressBar")
+    .setAttribute("aria-valuenow", progress);
+
+  document.getElementById("progressPercent").textContent =
+    progress + "%";
+
+  document.getElementById("progressText").textContent =
+    state.stage === 6
+      ? "Activity complete!"
+      : "Stage " + state.stage + " of 5";
+
+  document.getElementById("stageNavigation").innerHTML =
+    stages.map((stage, index) => {
+      const number = index + 1;
+
+      let status = "";
+
+      if (number < state.stage) status = "complete";
+      if (number === state.stage) status = "current";
+
+      return `
+        <div class="stage-item ${status}">
+          <div class="stage-circle">
+            ${number < state.stage ? "✓" : number}
+          </div>
+          ${stage.title}
+        </div>
+      `;
+    }).join("");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    showAudioMessage("Audio is not supported in this browser.");
+    return;
+  }
+
+  if (typeof SpeechSynthesisUtterance === "undefined") {
+    showAudioMessage("Audio is not available.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.88;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const englishVoice =
+    voices.find(v => v.lang === "en-US" && v.localService) ||
+    voices.find(v => v.lang.startsWith("en") && v.localService) ||
+    voices.find(v => v.lang === "en-US") ||
+    voices.find(v => v.lang.startsWith("en"));
+
+  if (englishVoice) {
+    utterance.voice = englishVoice;
+  }
+
+  utterance.onerror = event => {
+    if (!["interrupted", "canceled"].includes(event.error)) {
+      showAudioMessage(
+        "Audio is unavailable. Please continue by reading."
+      );
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopAudio() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function showAudioMessage(message) {
+  const area = document.getElementById("audioMessage");
+
+  if (area) {
+    area.textContent = message;
+  }
+}
+
+/* =====================================================
+   4. MAIN RENDERING
+===================================================== */
+
+function render(focusHeading = false) {
+  updateHeader();
+  updateProgress();
+
+  switch (state.stage) {
+    case 0:
+      renderWelcome();
+      break;
+    case 1:
+      renderDiscover();
+      break;
+    case 2:
+    case 3:
+      renderMultipleChoice();
+      break;
+    case 4:
+      renderProduction();
+      break;
+    case 5:
+      renderRetrieval();
+      break;
+    case 6:
+      renderResults();
+      break;
+  }
+
+  if (focusHeading) {
+    const heading = app.querySelector("h1, h2");
+
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+}
+
+/* =====================================================
+   5. WELCOME SCREEN
+===================================================== */
+
+function renderWelcome() {
+  app.innerHTML = `
+    <section class="card center">
+      <div class="emoji-large">📚</div>
+      <div class="eyebrow">YOUR 10-MINUTE ENGLISH MISSION</div>
+
+      <h1 class="welcome-title">
+        Study Habit<br>Challenge
+      </h1>
+
+      <p>
+        Learn six useful English expressions and build
+        better study habits!
+      </p>
+
+      <div class="chips">
+        <span class="chip">⏱ About 10 minutes</span>
+        <span class="chip">6 Expressions</span>
+        <span class="chip">5 Missions</span>
+      </div>
+
+      <div class="mission-list">
+        ${stages.map((stage, index) => `
+          <div class="mission">
+            <div class="mission-icon">${stage.icon}</div>
+
+            <div class="mission-content">
+              <strong>${index + 1}. ${stage.title}</strong>
+              <div class="muted">${stage.description}</div>
+            </div>
+
+            <div class="mission-time">${stage.time}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="hint-box">
+        Learn at your own pace.
+        Mistakes are part of learning!
+        You can use hints whenever you need help.
+      </div>
+
+      ${state.support ? `
+        <p class="korean" style="margin-top:12px">
+          여섯 가지 영어 표현을 학습하고,
+          새로운 상황과 자신의 공부 습관에 적용해 보세요.
+          시간이 지나도 활동을 계속할 수 있습니다.
+        </p>
+      ` : ""}
+
+      <button
+        class="primary-button full-width"
+        data-action="start"
+        style="margin-top:20px"
+      >
+        Start My Mission →
+      </button>
+    </section>
+  `;
+}
+
+function startActivity() {
+  state.startedAt = Date.now();
+  state.stage = 1;
+  render(true);
+}
+
+/* =====================================================
+   6. STAGE 1 — CONTEXTUALIZED INPUT
+===================================================== */
+
+function renderDiscover() {
+  const selected = state.selectedVocabulary
+    ? getVocab(state.selectedVocabulary)
+    : null;
+
+  const storyHTML = passage.map(part => {
+    if (typeof part === "string") {
+      return escapeHTML(part);
+    }
+
+    const item = getVocab(part.id);
+    const visited = state.visited.has(item.id);
+    const active = state.selectedVocabulary === item.id;
+
+    return `
+      <button
+        class="expression ${visited ? "visited" : ""}
+        ${active ? "selected" : ""}"
+        data-action="discover"
+        data-id="${item.id}"
+        aria-pressed="${active}"
+      >${item.expression}</button>
+    `;
+  }).join("");
+
+  app.innerHTML = `
+    <section class="card">
+      <div class="eyebrow">STAGE 1 · DISCOVER · 2 MIN</div>
+      <h2>📖 Building Better Study Habits</h2>
+
+      <p class="muted">
+        Read Jisoo's story. Tap each highlighted expression
+        to discover its meaning and usage.
+      </p>
+
+      ${state.support ? `
+        <p class="korean">
+          글을 읽고 강조된 표현을 모두 눌러
+          뜻과 사용법을 확인하세요.
+        </p>
+      ` : ""}
+
+      <div class="button-row" style="margin:0 0 12px">
+        <button class="small-button" data-action="read-story">
+          🔊 Listen to the story
+        </button>
+
+        <button class="small-button" data-action="stop-audio">
+          ■ Stop audio
+        </button>
+      </div>
+
+      <div id="audioMessage" class="muted" role="status"></div>
+
+      <div class="reading">${storyHTML}</div>
+
+      ${selected ? `
+        <div class="vocab-panel">
+          <div class="vocab-heading">
+            <h3>${selected.icon} ${selected.expression}</h3>
+
+            <button
+              class="small-button"
+              data-action="speak-word"
+              data-id="${selected.id}"
+              aria-label="Listen to ${selected.expression}"
+            >
+              🔊 Listen
+            </button>
+          </div>
+
+          <p>${selected.meaning}</p>
+
+          ${state.support ? `
+            <p class="korean" lang="ko">${selected.korean}</p>
+          ` : ""}
+
+          <div class="pattern">
+            <strong>Usage pattern</strong><br>
+            ${selected.pattern}
+          </div>
+
+          <div class="example-box">
+            <strong>Example</strong><br>
+            ${selected.example}
+
+            <div style="margin-top:8px">
+              <button
+                class="small-button"
+                data-action="speak-example"
+                data-id="${selected.id}"
+              >
+                🔊 Listen to example
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="hint-box">
+          👆 Tap any highlighted expression to begin.
+        </div>
+      `}
+
+      <div class="button-row">
+        <span class="muted">
+          Expressions explored:
+          <strong>${state.visited.size} / 6</strong>
+        </span>
+
+        <button
+          class="primary-button"
+          data-action="begin-match"
+          ${state.visited.size < 6 ? "disabled" : ""}
+        >
+          Next: Match →
+        </button>
+      </div>
+
+      ${state.visited.size < 6 ? `
+        <p class="muted">
+          Explore all six expressions to unlock the next mission.
+        </p>
+      ` : `
+        <p style="color:var(--green);font-size:14px">
+          ✓ Great! You have explored all six expressions.
+        </p>
+      `}
+    </section>
+  `;
+}
+
+function discoverExpression(id) {
+  state.selectedVocabulary = id;
+
+  if (!state.visited.has(id)) {
+    state.visited.add(id);
+    addXP(5);
+  }
+
+  render();
+
+  const active = app.querySelector(".expression.selected");
+
+  if (active) {
+    active.focus({ preventScroll: true });
+  }
+}
+
+/* =====================================================
+   7. QUIZ GENERATION
+===================================================== */
+
+function createQuestion(id, stage) {
+  const item = getVocab(id);
+
+  let correct = "";
+  let options = [];
+
+  if (stage === 2) {
+    correct = item.meaning;
+    options = shuffle([
+      correct,
+      ...item.matchDistractors
+    ]);
+  }
+
+  if (stage === 3) {
+    correct = item.correctSentence;
+    options = shuffle([
+      correct,
+      ...item.distractors
+    ]);
+  }
+
+  if (stage === 5) {
+    correct = item.expression;
+  }
+
+  return {
+    id,
+    correct,
+    options,
+    attempts: 0,
+    wrongOptions: [],
+    done: false,
+    solved: false,
+    hinted: false,
+    feedback: null,
+    typed: "",
+    record: null
+  };
+}
+
+function startQuiz(stage, ids = null) {
+  stopAudio();
+
+  state.stage = stage;
+
+  const selectedIds = ids || shuffle(
+    vocabulary.map(item => item.id)
+  );
+
+  state.quiz = {
+    index: 0,
+    questions: selectedIds.map(id =>
+      createQuestion(id, stage)
+    )
+  };
+
+  render(true);
+}
+
+function currentQuestion() {
+  return state.quiz.questions[state.quiz.index];
+}
+
+function recordAttempt(question, correct) {
+  if (question.attempts === 0) {
+    const record = {
+      id: question.id,
+      stage: state.stage,
+      correct,
+      hinted: question.hinted,
+      eventualCorrect: correct
+    };
+
+    state.records.push(record);
+    question.record = record;
+  }
+
+  question.attempts++;
+
+  if (correct && question.record) {
+    question.record.eventualCorrect = true;
+  }
+}
+
+function questionCounter() {
+  return `
+    <div class="question-counter">
+      Question ${state.quiz.index + 1}
+      of ${state.quiz.questions.length}
+    </div>
+  `;
+}
+
+function feedbackHTML(question) {
+  if (!question.feedback) return "";
+
+  return `
+    <div
+      class="feedback ${question.feedback.type}"
+      id="feedback"
+      tabindex="-1"
+      role="status"
+    >
+      ${question.feedback.html}
+    </div>
+  `;
+}
+
+function focusFeedback() {
+  const feedback = document.getElementById("feedback");
+
+  if (feedback) {
+    feedback.focus({ preventScroll: true });
+  }
+}
+
+/* =====================================================
+   8. STAGES 2 & 3 — MEANING AND CONTEXTUAL PRACTICE
+===================================================== */
+
+function renderMultipleChoice() {
+  const question = currentQuestion();
+  const item = getVocab(question.id);
+  const isMatch = state.stage === 2;
+
+  app.innerHTML = `
+    <section class="card">
+
+      <div class="eyebrow">
+        ${isMatch
+          ? "STAGE 2 · MATCH · 2 MIN"
+          : "STAGE 3 · APPLY · 3 MIN"}
+      </div>
+
+      <h2>
+        ${isMatch
+          ? "🧩 Match the Meaning"
+          : "💡 Solve Study Problems"}
+      </h2>
+
+      <p class="muted">
+        ${isMatch
+          ? "Choose the correct meaning of the expression."
+          : "Choose the best advice or response for each situation."}
+      </p>
+
+      ${state.support ? `
+        <p class="korean">
+          ${isMatch
+            ? "표현의 의미와 일치하는 영어 설명을 고르세요."
+            : "상황에 가장 적절한 영어 표현을 사용한 문장을 고르세요."}
+        </p>
+      ` : ""}
+
+      ${questionCounter()}
+
+      ${isMatch ? `
+        <div class="question-box">
+          <div class="target-word">${item.expression}</div>
+
+          <button
+            class="small-button"
+            data-action="speak-word"
+            data-id="${item.id}"
+            style="margin-top:10px"
+          >
+            🔊 Listen
+          </button>
+        </div>
+      ` : `
+        <div class="scenario">
+          <div class="scenario-heading">
+            <span class="scenario-icon">${item.icon}</span>
+            <span class="scenario-name">Help ${item.name}!</span>
+          </div>
+
+          <p>${item.scenario}</p>
+          <strong>${item.question}</strong>
+        </div>
+      `}
+
+      <div id="audioMessage" class="muted" role="status"></div>
+
+      <div>
+        ${question.options.map((option, index) => {
+          let optionClass = "";
+
+          if (question.done && option === question.correct) {
+            optionClass = "correct";
+          } else if (question.wrongOptions.includes(index)) {
+            optionClass = "incorrect";
+          }
+
+          return `
+            <button
+              class="option ${optionClass}"
+              data-action="choose"
+              data-index="${index}"
+              ${question.done ||
+                question.wrongOptions.includes(index)
+                  ? "disabled"
+                  : ""}
+            >
+              <span class="option-letter">
+                ${String.fromCharCode(65 + index)}
+              </span>
+
+              <span>${escapeHTML(option)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${question.hinted ? `
+        <div class="hint-box">
+          💡 <strong>Hint:</strong>
+          ${getHint(question)}
+
+          ${state.support ? `
+            <div class="korean">${item.korean}</div>
+          ` : ""}
+        </div>
+      ` : ""}
+
+      ${feedbackHTML(question)}
+
+      <div class="button-row">
+        <button
+          class="secondary-button"
+          data-action="hint"
+          ${question.done || question.hinted ? "disabled" : ""}
+        >
+          💡 Need a hint?
+        </button>
+
+        <button
+          class="primary-button"
+          data-action="next-question"
+          ${question.done ? "" : "disabled"}
+        >
+          ${state.quiz.index === state.quiz.questions.length - 1
+            ? "Complete Mission →"
+            : "Next Question →"}
+        </button>
+      </div>
+
+    </section>
+  `;
+}
+
+function getHint(question) {
+  const item = getVocab(question.id);
+
+  if (state.stage === 5) {
+    return `
+      The expression begins with
+      <strong>${item.expression.split(" ")[0]}</strong>.
+      It has ${item.expression.split(" ").length} words.
+    `;
+  }
+
+  if (state.stage === 2) {
+    const hints = {
+      track: "Think about writing down your daily study hours.",
+      break: "Think about resting for a few minutes.",
+      away: "Think about avoiding distractions.",
+      sleep: "Think about feeling rested in the morning.",
+      deal: "Think about handling a difficult problem.",
+      stick: "Think about not giving up on a plan."
+    };
+
+    return hints[item.id];
+  }
+
+  return item.meaning;
+}
+
+function useHint() {
+  const question = currentQuestion();
+
+  if (question.done || question.hinted) return;
+
+  question.hinted = true;
+
+  render();
+
+  const hint = app.querySelector(".hint-box");
+
+  if (hint) {
+    hint.setAttribute("tabindex", "-1");
+    hint.focus({ preventScroll: true });
+  }
+}
+
+function selectAnswer(index) {
+  const question = currentQuestion();
+  const item = getVocab(question.id);
+
+  if (
+    question.done ||
+    !question.options[index] ||
+    question.wrongOptions.includes(index)
+  ) return;
+
+  const selected = question.options[index];
+  const correct = selected === question.correct;
+
+  recordAttempt(question, correct);
+
+  if (correct) {
+    question.done = true;
+    question.solved = true;
+
+    addXP(
+      question.attempts === 1 && !question.hinted ? 10 : 5
+    );
+
+    question.feedback = {
+      type: "good",
+      html: `
+        <strong>✓ ${question.attempts === 1
+          ? "Well done!"
+          : "Great improvement!"}</strong><br>
+        ${state.stage === 2
+          ? `<strong>${item.expression}</strong>:
+             ${item.meaning}<br>${item.example}`
+          : item.explanation}
+      `
+    };
+
+  } else {
+    question.wrongOptions.push(index);
+
+    if (question.attempts >= 2) {
+      question.done = true;
+
+      question.feedback = {
+        type: "reveal",
+        html: `
+          <strong>Let's learn from this question.</strong><br>
+          Correct answer: <strong>${question.correct}</strong><br>
+          ${state.stage === 2 ? item.example : item.explanation}
+        `
+      };
+
+    } else {
+      question.feedback = {
+        type: "bad",
+        html: `
+          <strong>Not quite. Try again!</strong><br>
+          ${state.stage === 2
+            ? "Think about what the whole expression means."
+            : "Read the situation again. Which response directly addresses the problem?"}
+        `
+      };
+    }
+  }
+
+  render();
+  focusFeedback();
+}
+
+function nextQuestion() {
+  if (!currentQuestion().done) return;
+
+  if (state.quiz.index < state.quiz.questions.length - 1) {
+    state.quiz.index++;
+    render(true);
+    return;
+  }
+
+  if (state.stage === 2) {
+    startQuiz(3);
+  } else if (state.stage === 3) {
+    state.stage = 4;
+    state.quiz = null;
+    render(true);
+  } else if (state.stage === 5) {
+    finishActivity();
+  }
+}
+
+/* =====================================================
+   9. STAGE 4 — PERSONALIZED PRODUCTION
+===================================================== */
+
+function renderProduction() {
+  app.innerHTML = `
+    <section class="card">
+
+      <div class="eyebrow">
+        STAGE 4 · PERSONALIZE · 2 MIN
+      </div>
+
+      <h2>✍️ My Better Study Plan</h2>
+
+      <p>
+        Think about your own study habits.
+        Choose two different expressions and write two
+        complete sentences about your goals.
+      </p>
+
+      <div class="hint-box" style="margin-bottom:20px">
+        <strong>Writing challenge:</strong>
+        Use each selected expression in your sentence.
+        You can begin with <strong>I will...</strong>
+        or write your own sentence with the expression
+        in its base form.
+        Add a reason if you can!
+      </div>
+
+      ${state.support ? `
+        <p class="korean">
+          서로 다른 표현 두 개를 선택하고 자신의 공부 습관에
+          관한 완전한 영어 문장을 작성하세요.
+          선택한 표현을 원형 그대로 사용하세요.
+        </p>
+      ` : ""}
+
+      ${state.goals.map((goal, index) => {
+        const selected = goal.id ? getVocab(goal.id) : null;
+        const otherId = state.goals[1 - index].id;
+
+        return `
+          <div class="goal-card">
+
+            <h3>🎯 My Goal ${index + 1}</h3>
+
+            <label class="field-label" for="goal-select-${index}">
+              Choose an expression
+            </label>
+
+            <select
+              id="goal-select-${index}"
+              data-goal-select="${index}"
+            >
+              <option value="">Select an expression...</option>
+
+              ${vocabulary.map(item => `
+                <option
+                  value="${item.id}"
+                  ${goal.id === item.id ? "selected" : ""}
+                  ${otherId === item.id ? "disabled" : ""}
+                >
+                  ${item.expression}
+                  ${state.support ? " — " + item.korean : ""}
+                </option>
+              `).join("")}
+            </select>
+
+            ${selected ? `
+              <div class="pattern">
+                <strong>Sentence frame:</strong><br>
+                ${selected.frame}
+              </div>
+
+              ${state.support ? `
+                <p class="korean" style="margin-top:8px">
+                  ${selected.korean}
+                </p>
+              ` : ""}
+            ` : ""}
+
+            <label class="field-label" for="goal-text-${index}">
+              Write your own sentence
+            </label>
+
+            <textarea
+              id="goal-text-${index}"
+              data-goal-text="${index}"
+              maxlength="350"
+              spellcheck="true"
+              placeholder="I will..."
+            >${escapeHTML(goal.text)}</textarea>
+
+            <button
+              class="small-button"
+              data-action="toggle-model"
+              data-index="${index}"
+              style="margin-top:8px"
+              ${selected ? "" : "disabled"}
+            >
+              ${goal.showModel
+                ? "Hide example"
+                : "💡 Show an example"}
+            </button>
+
+            ${goal.showModel && selected ? `
+              <div class="example-box">
+                ${selected.example}
+              </div>
+            ` : ""}
+
+          </div>
+        `;
+      }).join("")}
+
+      <div class="checklist">
+        <strong>✓ Check your own sentences</strong>
+
+        <p class="muted" style="margin:6px 0 12px">
+          Read both sentences again before you continue.
+        </p>
+
+        ${[
+          "I used two different target expressions.",
+          "My sentences describe realistic study habits.",
+          "I checked the meaning and grammar of my sentences."
+        ].map((label, index) => `
+          <label>
+            <input
+              type="checkbox"
+              data-checklist="${index}"
+              ${state.checklist[index] ? "checked" : ""}
+            >
+            <span>${label}</span>
+          </label>
+        `).join("")}
+      </div>
+
+      ${state.productionError ? `
+        <div class="feedback bad" id="productionError" role="alert">
+          ${escapeHTML(state.productionError)}
+        </div>
+      ` : ""}
+
+      <p class="muted" style="margin-top:12px">
+        Your writing is self-assessed.
+        The app checks whether the target expressions are included,
+        but it does not automatically grade grammar or meaning.
+      </p>
+
+      <div class="button-row">
+        <span class="muted">Your personal English goals</span>
+
+        <button
+          class="primary-button"
+          data-action="submit-goals"
+        >
+          Save My Study Plan →
+        </button>
+      </div>
+
+    </section>
+  `;
+}
+
+function containsExpression(sentence, expression) {
+  const normalized = sentence.toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const escaped = expression.replace(
+    /[.*+?^${}()|[\]\\]/g,
+    "\\$&"
+  );
+
+  const regex = new RegExp("\\b" + escaped + "\\b", "i");
+
+  return regex.test(normalized);
+}
+
+function resetProductionChecks() {
+  state.checklist = [false, false, false];
+  state.productionError = "";
+
+  document.querySelectorAll("[data-checklist]").forEach(input => {
+    input.checked = false;
+  });
+
+  const error = document.getElementById("productionError");
+
+  if (error) error.remove();
+}
+
+function submitGoals() {
+  const goals = state.goals;
+
+  state.productionError = "";
+
+  if (goals.some(goal => !goal.id)) {
+    state.productionError =
+      "Please choose an expression for each goal.";
+
+  } else if (goals[0].id === goals[1].id) {
+    state.productionError =
+      "Please choose two different expressions.";
+
+  } else {
+    for (let i = 0; i < goals.length; i++) {
+      const goal = goals[i];
+      const item = getVocab(goal.id);
+
+      if (!goal.text.trim()) {
+        state.productionError =
+          `Please write a sentence for Goal ${i + 1}.`;
+        break;
+      }
+
+      if (!containsExpression(goal.text, item.expression)) {
+        state.productionError =
+          `Goal ${i + 1}: Include "${item.expression}" in your sentence.`;
+        break;
+      }
+    }
+  }
+
+  if (!state.productionError && !state.checklist.every(Boolean)) {
+    state.productionError =
+      "Please complete all three self-check items.";
+  }
+
+  if (state.productionError) {
+    render();
+
+    const error = document.getElementById("productionError");
+
+    if (error) {
+      error.scrollIntoView({ block: "nearest" });
+    }
+
+    return;
+  }
+
+  addXP(20);
+
+  // Prioritize expressions with previous errors or hint use.
+  const adaptiveIds = selectAdaptiveExpressions();
+
+  startQuiz(5, adaptiveIds);
+}
+
+/* =====================================================
+   10. ADAPTIVE REVIEW
+===================================================== */
+
+function selectAdaptiveExpressions() {
+  const ranked = shuffle(vocabulary.map(item => {
+    const records = state.records.filter(record =>
+      record.id === item.id &&
+      [2, 3].includes(record.stage)
+    );
+
+    const errors = records.filter(record =>
+      !record.correct
+    ).length;
+
+    const unresolved = records.filter(record =>
+      !record.eventualCorrect
+    ).length;
+
+    const hints = records.filter(record =>
+      record.hinted
+    ).length;
+
+    return {
+      id: item.id,
+      priority: errors * 3 + unresolved * 2 + hints
+    };
+  }));
+
+  ranked.sort((a, b) => b.priority - a.priority);
+
+  return ranked.slice(0, 3).map(item => item.id);
+}
+
+/* =====================================================
+   11. STAGE 5 — PRODUCTIVE RETRIEVAL
+===================================================== */
+
+function renderRetrieval() {
+  const question = currentQuestion();
+  const item = getVocab(question.id);
+
+  app.innerHTML = `
+    <section class="card">
+
+      <div class="eyebrow">
+        STAGE 5 · RETRIEVE · 1 MIN
+      </div>
+
+      <h2>🎯 Final Memory Challenge</h2>
+
+      <p>
+        Can you remember the expressions without a word bank?
+      </p>
+
+      <p class="muted">
+        Complete each sentence with one of the six expressions
+        you learned. These questions are selected using
+        your earlier answers.
+      </p>
+
+      ${state.support ? `
+        <p class="korean">
+          앞에서 배운 표현을 떠올려 빈칸에 직접 입력하세요.
+          단어 목록은 제공되지 않습니다.
+        </p>
+      ` : ""}
+
+      ${questionCounter()}
+
+      <div class="question-box" style="text-align:left">
+        <p style="font-size:21px;margin:0;line-height:1.8">
+          ${escapeHTML(item.recall).replace(
+            "______",
+            '<span style="color:var(--primary);font-weight:bold">__________</span>'
+          )}
+        </p>
+      </div>
+
+      <form id="retrievalForm">
+
+        <label class="field-label" for="recallInput">
+          Type the complete expression
+        </label>
+
+        <input
+          type="text"
+          class="answer-input"
+          id="recallInput"
+          value="${escapeHTML(question.typed)}"
+          placeholder="Type your answer..."
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="80"
+          ${question.done ? "disabled" : ""}
+          required
+        >
+
+        <button
+          type="submit"
+          class="primary-button full-width"
+          style="margin-top:12px"
+          ${question.done ? "disabled" : ""}
+        >
+          Check My Answer
+        </button>
+
+      </form>
+
+      ${question.hinted ? `
+        <div class="hint-box">
+          💡 ${getHint(question)}
+        </div>
+      ` : ""}
+
+      ${feedbackHTML(question)}
+
+      <div class="button-row">
+        <button
+          class="secondary-button"
+          data-action="hint"
+          ${question.done || question.hinted ? "disabled" : ""}
+        >
+          💡 First-word hint
+        </button>
+
+        <button
+          class="primary-button"
+          data-action="next-question"
+          ${question.done ? "" : "disabled"}
+        >
+          ${state.quiz.index === state.quiz.questions.length - 1
+            ? "See My Results →"
+            : "Next Question →"}
+        </button>
+      </div>
+
+    </section>
+  `;
+}
+
+function checkRetrieval() {
+  const question = currentQuestion();
+  const item = getVocab(question.id);
+
+  if (question.done) return;
+
+  const input = document.getElementById("recallInput");
+
+  question.typed = input.value;
+
+  if (!question.typed.trim()) {
+    input.focus();
+    return;
+  }
+
+  const correct =
+    normalize(question.typed) === normalize(item.expression);
+
+  recordAttempt(question, correct);
+
+  if (correct) {
+    question.done = true;
+    question.solved = true;
+
+    addXP(
+      question.attempts === 1 && !question.hinted ? 15 : 8
+    );
+
+    question.feedback = {
+      type: "good",
+      html: `
+        <strong>✓ Excellent retrieval!</strong><br>
+        ${escapeHTML(
+          item.recall.replace("______", item.expression)
+        )}<br>
+        ${item.meaning}
+      `
+    };
+
+  } else if (question.attempts >= 2) {
+    question.done = true;
+
+    question.feedback = {
+      type: "reveal",
+      html: `
+        <strong>Remember this expression:</strong><br>
+        <strong>${item.expression}</strong><br>
+        ${escapeHTML(
+          item.recall.replace("______", item.expression)
+        )}
+      `
+    };
+
+  } else {
+    question.feedback = {
+      type: "bad",
+      html: `
+        <strong>Not quite. Give it another try!</strong><br>
+        Remember to use the complete expression,
+        including any prepositions.
+      `
+    };
+
+    question.typed = "";
+  }
+
+  render();
+  focusFeedback();
+}
+
+/* =====================================================
+   12. INDIVIDUAL LEARNING REPORT
+===================================================== */
+
+function finishActivity() {
+  stopAudio();
+
+  state.finishedAt = Date.now();
+  state.stage = 6;
+
+  render(true);
+}
+
+function calculateAccuracy(records) {
+  if (!records.length) return 0;
+
+  return Math.round(
+    records.filter(record => record.correct).length /
+    records.length * 100
+  );
+}
+
+function renderResults() {
+  const records = state.records;
+
+  const accuracy = calculateAccuracy(records);
+
+  const independentCorrect = records.filter(record =>
+    record.correct && !record.hinted
+  ).length;
+
+  const independentAccuracy = records.length
+    ? Math.round(independentCorrect / records.length * 100)
+    : 0;
+
+  const eventualCorrect = records.filter(record =>
+    record.eventualCorrect
+  ).length;
+
+  const recallRecords = records.filter(record =>
+    record.stage === 5
+  );
+
+  const reviewItems = vocabulary.filter(item => {
+    const itemRecords = records.filter(record =>
+      record.id === item.id
+    );
+
+    return itemRecords.some(record =>
+      !record.correct || record.hinted
+    );
+  });
+
+  app.innerHTML = `
+    <section class="card">
+
+      <div class="center">
+        <div class="emoji-large">🏆</div>
+
+        <div class="eyebrow">
+          ALL FIVE MISSIONS COMPLETE
+        </div>
+
+        <h2>Mission Complete!</h2>
+
+        <p>
+          Great work! You practiced six useful expressions
+          and created your own study plan.
+        </p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-stat">
+          <div class="result-value">${accuracy}%</div>
+          <div class="result-label">First-attempt accuracy</div>
+        </div>
+
+        <div class="result-stat">
+          <div class="result-value">${state.xp}</div>
+          <div class="result-label">Total XP earned</div>
+        </div>
+
+        <div class="result-stat">
+          <div class="result-value">${formatTime(elapsedSeconds())}</div>
+          <div class="result-label">Completion time</div>
+        </div>
+
+        <div class="result-stat">
+          <div class="result-value">${independentAccuracy}%</div>
+          <div class="result-label">First-attempt accuracy without hints</div>
+        </div>
+
+      </div>
+
+      <p class="muted">
+        You answered ${records.filter(r => r.correct).length}
+        of ${records.length} quiz questions correctly on your first attempt,
+        and ${eventualCorrect} of ${records.length}
+        correctly after possible retries.
+        Personal writing is not included in the accuracy score.
+      </p>
+
+      ${elapsedSeconds() > 600 ? `
+        <div class="hint-box">
+          You continued beyond the suggested 10 minutes.
+          There is no time penalty.
+        </div>
+      ` : ""}
+
+      <h3 style="margin-top:25px">📊 My Learning Report</h3>
+
+      ${vocabulary.map(item => {
+        const itemRecords = records.filter(record =>
+          record.id === item.id
+        );
+
+        const correctCount = itemRecords.filter(record =>
+          record.correct
+        ).length;
+
+        const percent = calculateAccuracy(itemRecords);
+
+        const needsReview = itemRecords.some(record =>
+          !record.correct || record.hinted
+        );
+
+        const stageLabels = {
+          2: "Meaning",
+          3: "Context",
+          5: "Recall"
+        };
+
+        return `
+          <div class="report-row">
+
+            <div class="report-top">
+              <span class="report-expression">
+                ${item.icon} ${item.expression}
+              </span>
+
+              <span class="status ${needsReview ? "review" : "good"}">
+                ${needsReview
+                  ? "↻ Review recommended"
+                  : "✓ Accurate in tested tasks"}
+              </span>
+            </div>
+
+            <div class="mini-track">
+              <div
+                class="mini-fill"
+                style="width:${percent}%"
+              ></div>
+            </div>
+
+            <div class="muted">
+              First attempts: ${correctCount}/${itemRecords.length}
+              correct
+            </div>
+
+            <div class="muted">
+              ${itemRecords.map(record => `
+                ${stageLabels[record.stage]}:
+                ${record.correct ? "✓" : "✗"}
+                ${record.hinted ? "(hint)" : ""}
+              `).join(" · ")}
+              ${!itemRecords.some(record => record.stage === 5)
+                ? " · Recall: not tested"
+                : ""}
+            </div>
+
+            ${state.support ? `
+              <div class="korean">${item.korean}</div>
+            ` : ""}
+
+          </div>
+        `;
+      }).join("")}
+
+      <div class="personal-result">
+        <h3>🧠 Memory Challenge</h3>
+
+        <p>
+          ${recallRecords.filter(r => r.correct).length}
+          / ${recallRecords.length}
+          expressions recalled correctly on the first attempt.
+        </p>
+
+        ${recallRecords.map(record => `
+          <div style="margin-bottom:5px">
+            ${record.correct ? "✓" : "↻"}
+            ${getVocab(record.id).expression}
+            ${record.hinted ? " (hint used)" : ""}
+          </div>
+        `).join("")}
+
+        <p class="muted" style="margin-top:12px;margin-bottom:0">
+          This is an immediate recall check, not a test
+          of long-term vocabulary retention.
+        </p>
+      </div>
+
+      <h3>🔁 Expressions to Practice Again</h3>
+
+      ${reviewItems.length ? `
+        ${reviewItems.map(item => `
+          <div class="example-box" style="margin-bottom:12px">
+            <strong>${item.expression}</strong>
+
+            <div class="muted">${item.meaning}</div>
+
+            <div>${item.example}</div>
+
+            <button
+              class="small-button"
+              data-action="speak-example"
+              data-id="${item.id}"
+              style="margin-top:8px"
+            >
+              🔊 Listen
+            </button>
+          </div>
+        `).join("")}
+      ` : `
+        <div class="feedback good">
+          Excellent! You answered all tested items correctly
+          on your first attempt without hints.
+          Try recalling the expressions again tomorrow.
+        </div>
+      `}
+
+      <div class="personal-result">
+        <h3>🎯 My Personal Study Plan</h3>
+
+        ${state.goals.map((goal, index) => `
+          <div style="margin-bottom:15px">
+            <div class="eyebrow">GOAL ${index + 1}</div>
+            <strong>${getVocab(goal.id).expression}</strong>
+            <p style="margin:5px 0;white-space:pre-wrap">
+              ${escapeHTML(goal.text)}
+            </p>
+          </div>
+        `).join("")}
+
+        <p class="muted" style="margin:0">
+          Self-assessed writing. Not automatically graded.
+        </p>
+      </div>
+
+      <div class="center" style="padding:20px 0">
+        <h3>Small habits make a big difference!</h3>
+
+        <p>
+          Try to stick to your new study plan
+          and use these expressions in real life.
+        </p>
+      </div>
+
+      <div id="audioMessage" class="muted" role="status"></div>
+
+      <div class="button-row">
+
+        <button
+          class="secondary-button"
+          data-action="restart"
+        >
+          ↻ Practice Again
+        </button>
+
+        <button
+          class="primary-button"
+          data-action="print"
+        >
+          Save / Print My Report
+        </button>
+
+      </div>
+
+      <p class="muted center" style="margin:16px 0 0">
+        Show this report to your teacher if requested.
+        Results are stored only in this page session.
+      </p>
+
+    </section>
+  `;
+}
+
+/* =====================================================
+   13. EVENT HANDLING
+===================================================== */
+
+document.getElementById("supportButton")
+  .addEventListener("click", () => {
+
+    state.support = !state.support;
+    render();
+
+    document.getElementById("supportButton")
+      .focus({ preventScroll: true });
+  });
+
+app.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+
+  if (!button || button.disabled) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+  const index = Number(button.dataset.index);
+
+  switch (action) {
+
+    case "start":
+      startActivity();
+      break;
+
+    case "discover":
+      discoverExpression(id);
+      break;
+
+    case "read-story":
+      speak(fullPassage);
+      break;
+
+    case "stop-audio":
+      stopAudio();
+      break;
+
+    case "speak-word":
+      speak(getVocab(id).expression);
+      break;
+
+    case "speak-example":
+      speak(getVocab(id).example);
+      break;
+
+    case "begin-match":
+      if (state.visited.size === 6) {
+        startQuiz(2);
+      }
+      break;
+
+    case "choose":
+      selectAnswer(index);
+      break;
+
+    case "hint":
+      useHint();
+      break;
+
+    case "next-question":
+      nextQuestion();
+      break;
+
+    case "toggle-model":
+      state.goals[index].showModel =
+        !state.goals[index].showModel;
+
+      render();
+      break;
+
+    case "submit-goals":
+      submitGoals();
+      break;
+
+    case "print":
+      window.print();
+      break;
+
+    case "restart":
+      if (window.confirm(
+        "Start a new activity? Your current results will be cleared."
+      )) {
+        stopAudio();
+        state = createState(state.support);
+        render(true);
+      }
+      break;
+  }
+});
+
+app.addEventListener("change", event => {
+  const element = event.target;
+
+  if (element.hasAttribute("data-goal-select")) {
+    const index = Number(element.dataset.goalSelect);
+
+    state.goals[index].id = element.value;
+    state.goals[index].showModel = false;
+
+    resetProductionChecks();
+    render();
+
+    const field = document.getElementById(
+      "goal-select-" + index
+    );
+
+    if (field) field.focus({ preventScroll: true });
+  }
+
+  if (element.hasAttribute("data-checklist")) {
+    const index = Number(element.dataset.checklist);
+
+    state.checklist[index] = element.checked;
+  }
+});
+
+app.addEventListener("input", event => {
+  const element = event.target;
+
+  if (element.hasAttribute("data-goal-text")) {
+    const index = Number(element.dataset.goalText);
+
+    state.goals[index].text = element.value;
+
+    resetProductionChecks();
+    updateProgress();
+  }
+
+  if (element.id === "recallInput" && state.stage === 5) {
+    currentQuestion().typed = element.value;
+  }
+});
+
+app.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (event.target.id === "retrievalForm") {
+    checkRetrieval();
+  }
+});
+
+/* =====================================================
+   14. INITIALIZE
+===================================================== */
+
+render();
+
+</script>
+</body>
+</html>
